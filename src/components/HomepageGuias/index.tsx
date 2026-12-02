@@ -31,6 +31,16 @@ const GuiaList: GuiaItem[] = [
       </>
     ),
   },
+  {
+    title: 'CSP: o que liberar',
+    to: '/csp',
+    description: (
+      <>
+        Seu site usa Content-Security-Policy? Veja quais endereços e caminhos da GoAB liberar para
+        testes A/B, split, preview, heatmap, editor visual e pesquisa web, e para que serve cada um.
+      </>
+    ),
+  },
 ];
 
 export default function HomepageGuias(): ReactNode {
