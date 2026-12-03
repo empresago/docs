@@ -13,6 +13,8 @@ Libere só o que os recursos que você usa precisam. Todo recurso depende do scr
 | `https://devs.goab.io` | `script-src` |
 | `https://evts.goab.io` | `connect-src` |
 
+Nos testes com CSP em bloqueio, o `devs.goab.io` só precisou de `script-src` para o teste A/B rodar. O `connect-src` do `devs.goab.io` só é necessário para o [preview](#preview), e por isso a CSP da [introdução](./introducao.md) o inclui.
+
 ## Teste A/B e split
 
 Só a base. Nenhum endereço a mais.
@@ -26,7 +28,7 @@ Além da base:
 | `https://preview.goab.com.br` | `script-src` |
 | `https://devs.goab.io` | `connect-src` (dados da variante) |
 
-O preview também depende de [o iframe do painel](./iframe-do-painel), quando aberto de dentro do painel.
+O preview também depende de [o iframe do painel](./iframe-do-painel.md), quando aberto de dentro do painel.
 
 ## Heatmap {#heatmap}
 
@@ -67,7 +69,8 @@ Além da base:
 |---|---|
 | `https://devs.goab.io` | `script-src`, `style-src` |
 
-Mais a regra de [iframe do painel](./iframe-do-painel), porque o editor exibe o seu site dentro do painel.
+Mais a regra de [iframe do painel](./iframe-do-painel.md), porque o editor exibe o seu site dentro do painel.
+
 ## Pesquisa web
 
 Além da base:

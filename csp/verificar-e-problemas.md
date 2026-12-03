@@ -23,13 +23,20 @@ Abra o site com o console do navegador aberto. Cada bloqueio aparece como um avi
 | O heatmap não mostra cliques | `heatmap.goab.com.br` em `script-src` ou `evts.goab.io` em `connect-src` | Sem captura. |
 | O heatmap mostra cliques mas sem imagem de fundo | `evts.goab.io` em `connect-src` | O print não é enviado. |
 | O preview não abre | `preview.goab.com.br` em `script-src` ou `devs.goab.io` em `connect-src` | A variante não é exibida. |
-| O editor visual não carrega o site | `frame-ancestors` sem `https://app.goab.io`, ou `X-Frame-Options` | O painel não consegue exibir a página. Veja [o iframe do painel](./iframe-do-painel). |
-| O editor visual abre, mas sem barra de ferramentas ou sem estilo | `devs.goab.io` em `script-src` ou `style-src` | Veja [Por recurso](./por-recurso#editor-visual). |
-| A pesquisa web aparece sem as notas ou estrelas | `devs.goab.io` em `img-src` | Veja [Por recurso](./por-recurso#pesquisa-web). |
+| O editor visual não carrega o site | `frame-ancestors` sem `https://app.goab.io`, ou `X-Frame-Options` | O painel não consegue exibir a página. Veja [o iframe do painel](./iframe-do-painel.md). |
+| O editor visual abre, mas sem barra de ferramentas ou sem estilo | `devs.goab.io` em `script-src` ou `style-src` | Veja [Por recurso](./por-recurso.md#editor-visual). |
+| A pesquisa web aparece sem as notas ou estrelas | `devs.goab.io` em `img-src` | Veja [Por recurso](./por-recurso.md#pesquisa-web). |
 
 ## Regras com `nonce` ou `hash`
 
-Se a sua CSP exige `nonce` ou `hash` nos scripts, o `<script>` da GoAB que você instala precisa receber o `nonce` do seu servidor. A GoAB carrega outros scripts a partir dele (preview, heatmap, editor visual); se o seu `script-src` usa `'strict-dynamic'`, esses scripts herdam a confiança do script principal.
+Se a sua CSP exige `nonce` ou `hash` nos scripts, o `<script>` da GoAB que você instala precisa receber o `nonce` do seu servidor (ou ter o `hash` liberado).
+
+Atenção ao `'strict-dynamic'`: nos navegadores que o respeitam, ele **ignora a lista de endereços** do `script-src`. Nesse caso, o `<script>` da GoAB precisa ter o `nonce`, e os scripts que ele carrega depois (preview, heatmap, editor visual) herdam a confiança dele. Os endereços listados neste guia continuam necessários para o `connect-src`, o `style-src` e o `img-src`.
+
+```text
+script-src 'nonce-{valor-do-seu-servidor}' 'strict-dynamic';
+connect-src https://evts.goab.io https://devs.goab.io;
+```
 
 ## Precisa de ajuda?
 

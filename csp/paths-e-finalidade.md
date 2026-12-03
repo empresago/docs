@@ -47,4 +47,4 @@ Nos caminhos abaixo:
 
 ## Como o print do heatmap é feito
 
-O print de fundo do heatmap é capturado **no navegador do visitante**: o script lê a página e envia ao `evts.goab.io` uma cópia estrutural dela (o *snapshot*), a partir da qual a GoAB monta a imagem. Isso só acontece quando ainda falta o print para aquele heatmap, dispositivo e faixa de largura. Veja [Por recurso](./por-recurso#heatmap) para o que é mascarado.
+O print de fundo do heatmap é capturado **no navegador do visitante**: o script lê a página e envia ao `evts.goab.io` uma cópia estrutural dela (o *snapshot*), a partir da qual a GoAB monta a imagem. Isso só acontece quando ainda falta o print para aquele heatmap, dispositivo e faixa de largura. Veja [Por recurso](./por-recurso.md#heatmap) para o que é mascarado.

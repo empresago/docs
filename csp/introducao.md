@@ -31,16 +31,16 @@ style-src    https://devs.goab.io;
 img-src      https://devs.goab.io;
 ```
 
-Se o seu site restringe quem pode exibi-lo dentro de um iframe, veja também [o iframe do painel](./iframe-do-painel).
+Se o seu site restringe quem pode exibi-lo dentro de um iframe, veja também [o iframe do painel](./iframe-do-painel.md).
 
 :::tip Nem todo recurso precisa de tudo
-Se você não usa heatmap, por exemplo, não precisa liberar `heatmap.goab.com.br`. A página [Por recurso](./por-recurso) mostra o que cada recurso exige.
+Se você não usa heatmap, por exemplo, não precisa liberar `heatmap.goab.com.br`. A página [Por recurso](./por-recurso.md) mostra o que cada recurso exige.
 :::
 
 ## Próximos passos
 
-- [Endereços e diretivas](./dominios-e-diretivas): cada endereço e a diretiva em que entra.
-- [Caminhos e finalidade](./paths-e-finalidade): cada caminho chamado pelo seu site e quando.
-- [Por recurso](./por-recurso): o que liberar para A/B, preview, heatmap, editor visual e pesquisa.
-- [O iframe do painel](./iframe-do-painel): editor visual e preview dentro do painel.
-- [Verificar e problemas comuns](./verificar-e-problemas): como testar a política e o que fazer se algo for bloqueado.
+- [Endereços e diretivas](./dominios-e-diretivas.md): cada endereço e a diretiva em que entra.
+- [Caminhos e finalidade](./paths-e-finalidade.md): cada caminho chamado pelo seu site e quando.
+- [Por recurso](./por-recurso.md): o que liberar para A/B, preview, heatmap, editor visual e pesquisa.
+- [O iframe do painel](./iframe-do-painel.md): editor visual e preview dentro do painel.
+- [Verificar e problemas comuns](./verificar-e-problemas.md): como testar a política e o que fazer se algo for bloqueado.

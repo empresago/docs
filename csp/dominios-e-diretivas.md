@@ -13,7 +13,7 @@ Cada endereço entra em uma ou mais diretivas da CSP, conforme o tipo de requisi
 | `https://preview.goab.com.br` | O script que executa o preview das variantes. | `script-src` |
 | `https://heatmap.goab.com.br` | Os scripts de captura do heatmap. | `script-src` |
 
-Os caminhos exatos de cada endereço estão em [Caminhos e finalidade](./paths-e-finalidade).
+Os caminhos exatos de cada endereço estão em [Caminhos e finalidade](./paths-e-finalidade.md).
 
 ## Por que diretivas diferentes
 
@@ -26,4 +26,4 @@ Se o seu site já usa `default-src` e não define uma diretiva específica, os e
 
 ## O que não precisa ser liberado
 
-Além dos quatro endereços acima, o seu site não precisa liberar nenhum outro endereço da GoAB. O painel (`app.goab.io`) só aparece em um caso: quando ele exibe o seu site dentro de um iframe, como no editor visual. Isso é uma regra sobre quem pode **exibir** o seu site, não sobre o que o site **carrega**; veja [O iframe do painel](./iframe-do-painel).
+Além dos quatro endereços acima, o seu site não precisa liberar nenhum outro endereço da GoAB. O painel (`app.goab.io`) só aparece em um caso: quando ele exibe o seu site dentro de um iframe, como no editor visual. Isso é uma regra sobre quem pode **exibir** o seu site, não sobre o que o site **carrega**; veja [O iframe do painel](./iframe-do-painel.md).
