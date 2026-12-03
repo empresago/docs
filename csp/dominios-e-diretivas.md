@@ -8,9 +8,9 @@ Cada endereço entra em uma ou mais diretivas da CSP, conforme o tipo de requisi
 
 | Endereço | O que o seu site recebe ou envia | Diretivas |
 |---|---|---|
-| `https://devs.goab.io` | O script da GoAB, scripts e estilos do editor visual, a biblioteca e as imagens da pesquisa web, e os dados do preview. | `script-src`, `connect-src`, `style-src`, `img-src` |
-| `https://evts.goab.io` | Eventos e conversões, cliques do heatmap e o envio do print do heatmap. | `connect-src` |
-| `https://preview.goab.com.br` | O script que executa o preview das variantes. | `script-src` |
+| `https://devs.goab.io` | O script da GoAB, scripts e estilos do editor visual, a biblioteca e as imagens da pesquisa web, e os dados da pré-visualização. | `script-src`, `connect-src`, `style-src`, `img-src` |
+| `https://evts.goab.io` | Eventos e conversões, cliques do heatmap e o envio da imagem de fundo do heatmap. | `connect-src` |
+| `https://preview.goab.com.br` | O script que executa a pré-visualização das variantes. | `script-src` |
 | `https://heatmap.goab.com.br` | Os scripts de captura do heatmap. | `script-src` |
 
 Os caminhos exatos de cada endereço estão em [Caminhos e finalidade](./paths-e-finalidade.md).
