@@ -37,7 +37,7 @@ const GuiaList: GuiaItem[] = [
     description: (
       <>
         Seu site usa Content-Security-Policy? Veja quais endereços e caminhos da GoAB liberar para
-        testes A/B, split, preview, heatmap, editor visual e pesquisa web, e para que serve cada um.
+        testes A/B, redirecionamento, pré-visualização, heatmap, editor visual e pesquisa web, e para que serve cada um.
       </>
     ),
   },

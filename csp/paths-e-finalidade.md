@@ -15,8 +15,8 @@ Nos caminhos abaixo:
 
 | Caminho | Finalidade | Quando |
 |---|---|---|
-| `/{contaId}/application.js` | Script principal da GoAB. Decide a variante dos testes A/B e do split e dispara os demais recursos. É o script que você instala no site. | Sempre |
-| `/{contaId}/preview-data` | Dados da variante que está sendo visualizada. | Preview |
+| `/{contaId}/application.js` | Script principal da GoAB. Decide a variante dos testes A/B e de redirecionamento e dispara os demais recursos. É o script que você instala no site. | Sempre |
+| `/{contaId}/preview-data` | Dados da variante que está sendo visualizada. | Pré-visualização |
 | `/visual-editor/…/ve-handshaker.js` | Conversa entre a sua página e o editor visual do painel. | Editor visual |
 | `/ve/*.js` e `/ve/*.css` | Scripts e estilos do editor visual. | Editor visual |
 | `/lib/latest/survey.js` | Biblioteca da pesquisa web. | Pesquisa web |
@@ -27,8 +27,8 @@ Nos caminhos abaixo:
 | Caminho | Finalidade | Quando |
 |---|---|---|
 | `/{contaId}/event` | Eventos e conversões dos testes e, no heatmap, os cliques. | Sempre |
-| `/{contaId}/heatmap-print/{heatmapId}/{dispositivo}/{faixa}/necessario` | Pergunta se ainda falta o print de fundo do heatmap para aquele dispositivo e faixa de largura. | Heatmap |
-| `/{contaId}/heatmap-print/{heatmapId}/{dispositivo}/{faixa}/enviar-snapshot` | Envia o print de fundo do heatmap. | Heatmap, só se faltar o print |
+| `/{contaId}/heatmap-print/{heatmapId}/{dispositivo}/{faixa}/necessario` | Pergunta se ainda falta a imagem de fundo do heatmap para aquele dispositivo e faixa de largura. | Heatmap |
+| `/{contaId}/heatmap-print/{heatmapId}/{dispositivo}/{faixa}/enviar-snapshot` | Envia a cópia da página com a qual a GoAB monta a imagem de fundo do heatmap. | Heatmap, só se faltar a imagem |
 
 `{heatmapId}` identifica o heatmap; `{dispositivo}` e `{faixa}` correspondem às larguras de referência (desktop 1440 px, tablet 768 px e mobile 390 px, com tolerância de 40 px).
 
@@ -36,15 +36,15 @@ Nos caminhos abaixo:
 
 | Caminho | Finalidade | Quando |
 |---|---|---|
-| `/{versão}/preview.js` | Script que executa a visualização prévia das variantes. | Preview |
+| `/{versão}/preview.js` | Script que executa a pré-visualização das variantes. | Pré-visualização |
 
 ## `https://heatmap.goab.com.br`
 
 | Caminho | Finalidade | Quando |
 |---|---|---|
 | `/{versão}/heatmap.js` | Captura os cliques do heatmap. | Heatmap |
-| `/{versão}/print.js` | Captura o print de fundo do heatmap. É carregado só quando necessário. | Heatmap, só se faltar o print |
+| `/{versão}/print.js` | Captura a imagem de fundo do heatmap. É carregado só quando necessário. | Heatmap, só se faltar a imagem |
 
-## Como o print do heatmap é feito
+## Como a imagem de fundo do heatmap é feita
 
-O print de fundo do heatmap é capturado **no navegador do visitante**: o script lê a página e envia ao `evts.goab.io` uma cópia estrutural dela (o *snapshot*), a partir da qual a GoAB monta a imagem. Isso só acontece quando ainda falta o print para aquele heatmap, dispositivo e faixa de largura. Veja [Por recurso](./por-recurso.md#heatmap) para o que é mascarado.
+A imagem de fundo do heatmap é capturada **no navegador do visitante**: o script lê a página e envia ao `evts.goab.io` uma cópia estrutural dela, a partir da qual a GoAB monta a imagem. Isso só acontece quando ainda falta a imagem para aquele heatmap, dispositivo e faixa de largura. Veja [Por recurso](./por-recurso.md#heatmap) para o que é mascarado.

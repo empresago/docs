@@ -4,7 +4,7 @@ sidebar_position: 5
 
 # O iframe do painel
 
-O **editor visual** e o **preview** abertos pelo painel exibem o seu site **dentro de um iframe**. Isso não é uma requisição do seu site: é o painel pedindo ao navegador para mostrar a sua página.
+O **editor visual** e a **pré-visualização** abertos pelo painel exibem o seu site **dentro de um iframe**. Isso não é uma requisição do seu site: é o painel pedindo ao navegador para mostrar a sua página.
 
 Se o seu site restringe quem pode exibi-lo em iframe, o painel precisa estar na lista.
 
@@ -26,4 +26,4 @@ Se o seu site envia `X-Frame-Options: DENY` ou `SAMEORIGIN`, o painel não conse
 
 ## Quem precisa disso
 
-Só quem usa o **editor visual** ou o **preview** a partir do painel. Os testes publicados e os visitantes do seu site não passam por esse iframe.
+Só quem usa o **editor visual** ou a **pré-visualização** a partir do painel. Os testes publicados e os visitantes do seu site não passam por esse iframe.
