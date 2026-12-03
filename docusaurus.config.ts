@@ -77,6 +77,15 @@ const config: Config = {
         sidebarPath: './sidebars-mcp-oauth.ts',
       },
     ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'csp',
+        path: 'csp',
+        routeBasePath: 'csp',
+        sidebarPath: './sidebars-csp.ts',
+      },
+    ],
   ],
 
   themeConfig: {
@@ -111,6 +120,13 @@ const config: Config = {
           sidebarId: 'mcpOauthSidebar',
           position: 'left',
           label: 'Conectar o MCP',
+        },
+        {
+          type: 'docSidebar',
+          docsPluginId: 'csp',
+          sidebarId: 'cspSidebar',
+          position: 'left',
+          label: 'CSP',
         },
         {
           type: 'html',
@@ -149,6 +165,10 @@ const config: Config = {
             {
               label: 'Conectar o MCP',
               to: '/conectar-mcp',
+            },
+            {
+              label: 'CSP: o que liberar',
+              to: '/csp',
             },
           ],
         },
