@@ -41,6 +41,16 @@ const GuiaList: GuiaItem[] = [
       </>
     ),
   },
+  {
+    title: 'URLs virtuais e GTM',
+    to: '/urls-virtuais',
+    description: (
+      <>
+        Seu site é uma SPA ou muda de etapa sem trocar o endereço? Veja como avisar a GoAB que a
+        página mudou, pelo código ou pelo Google Tag Manager, para o teste entrar na hora certa.
+      </>
+    ),
+  },
 ];
 
 export default function HomepageGuias(): ReactNode {

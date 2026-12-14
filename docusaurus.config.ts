@@ -86,6 +86,15 @@ const config: Config = {
         sidebarPath: './sidebars-csp.ts',
       },
     ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'urls-virtuais',
+        path: 'urls-virtuais',
+        routeBasePath: 'urls-virtuais',
+        sidebarPath: './sidebars-urls-virtuais.ts',
+      },
+    ],
   ],
 
   themeConfig: {
@@ -129,6 +138,13 @@ const config: Config = {
           label: 'CSP',
         },
         {
+          type: 'docSidebar',
+          docsPluginId: 'urls-virtuais',
+          sidebarId: 'urlsVirtuaisSidebar',
+          position: 'left',
+          label: 'URLs virtuais',
+        },
+        {
           type: 'html',
           position: 'right',
           value: '<a href="https://app.goab.io/login" class="button button--primary navbar__login-btn">Login</a>',
@@ -169,6 +185,10 @@ const config: Config = {
             {
               label: 'CSP: o que liberar',
               to: '/csp',
+            },
+            {
+              label: 'URLs virtuais e GTM',
+              to: '/urls-virtuais',
             },
           ],
         },
