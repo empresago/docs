@@ -37,9 +37,19 @@ Esse acionador dispara quando o site troca de rota (`pushState`, `replaceState`,
    ```html
    <script>
      (function () {
+       function semHash(u) { return String(u || '').split('#')[0]; }
+
        var url = window.location.href;
-       if (window.__goabUltimaUrl === url) return;
+       var ultima = window.__goabUltimaUrl;
+       if (ultima === undefined) {
+         // primeira troca: compara com o endereço em que a página carregou
+         var nav = window.performance && performance.getEntriesByType
+           ? performance.getEntriesByType('navigation')[0]
+           : null;
+         ultima = nav ? nav.name : '';
+       }
        window.__goabUltimaUrl = url;
+       if (semHash(ultima) === semHash(url)) return;
 
        window.GOAB = window.GOAB || [];
        window.GOAB.push({
@@ -53,7 +63,11 @@ Esse acionador dispara quando o site troca de rota (`pushState`, `replaceState`,
 4. Em **Acionamento**, selecione `GoAB - Troca de rota`.
 5. Dê o nome `GoAB - Pageview de SPA` e salve.
 
-A verificação com `__goabUltimaUrl` evita enviar dois pageviews seguidos para o mesmo endereço, o que acontece em sites que chamam `replaceState` sem mudar de página.
+O código só envia o pageview quando o endereço mudou de verdade. Ele ignora dois casos em que o acionador dispara sem troca de página: o site chamar `replaceState` sem mudar o endereço e o visitante clicar em uma âncora (`#secao`).
+
+:::info Seu site usa rotas com `#`?
+Em sites com rota no formato `https://loja.com/#/planos`, a troca de página está justamente no `#`. Nesse caso, troque a função `semHash` por `function semHash(u) { return String(u || ''); }`.
+:::
 
 :::warning Não use o acionador "Todas as páginas"
 O pageview do carregamento já é enviado pela GoAB. Com "Todas as páginas" (ou "Visualização de página"), cada carregamento teria dois pageviews e o código da variante rodaria duas vezes.
@@ -124,9 +138,9 @@ A mesma URL serve para uma métrica de pageview (conversão ao chegar na etapa `
 
 ## Publicar
 
-1. Clique em **Visualizar** e teste no seu site (veja [Verificar e problemas comuns](./verificar-e-problemas)).
+1. Clique em **Visualizar** e teste no seu site (veja [Verificar e problemas comuns](./verificar-e-problemas.md)).
 2. Com tudo certo, clique em **Enviar** e publique a versão.
 
 ## Próximo passo
 
-Confira se o aviso chegou em [Verificar e problemas comuns](./verificar-e-problemas).
+Confira se o aviso chegou em [Verificar e problemas comuns](./verificar-e-problemas.md).

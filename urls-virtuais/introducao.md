@@ -38,8 +38,8 @@ window.GOAB.push({
 
 Há duas formas de enviar:
 
-- [Pelo código do site](./enviar-pelo-codigo), quando o seu time de desenvolvimento cuida disso.
-- [Pelo Google Tag Manager](./configurar-no-gtm), sem mexer no código do site.
+- [Pelo código do site](./enviar-pelo-codigo.md), quando o seu time de desenvolvimento cuida disso.
+- [Pelo Google Tag Manager](./configurar-no-gtm.md), sem mexer no código do site.
 
 ## O que a GoAB faz com a URL informada
 
@@ -67,5 +67,5 @@ O que a GoAB **não** faz sozinha é perceber a troca de rota de uma SPA para os
 
 ## Próximo passo
 
-- [Enviar pelo código do site](./enviar-pelo-codigo)
-- [Configurar no Google Tag Manager](./configurar-no-gtm)
+- [Enviar pelo código do site](./enviar-pelo-codigo.md)
+- [Configurar no Google Tag Manager](./configurar-no-gtm.md)

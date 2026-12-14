@@ -90,12 +90,33 @@ export function AvisarGoab() {
 }
 ```
 
+Como o componente usa `useSearchParams`, o Next.js exige que ele fique dentro de um `<Suspense>`. No `layout`:
+
+```jsx
+import { Suspense } from 'react';
+import { AvisarGoab } from './AvisarGoab';
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="pt-BR">
+      <body>
+        <Suspense fallback={null}>
+          <AvisarGoab />
+        </Suspense>
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
 ### Vue Router
 
 ```js
 import { START_LOCATION } from 'vue-router';
 
-router.afterEach((to, from) => {
+router.afterEach((to, from, failure) => {
+  if (failure) return; // a navegação foi cancelada: a página não mudou
   if (from === START_LOCATION) return; // o carregamento já foi avisado pela GoAB
   window.GOAB = window.GOAB || [];
   window.GOAB.push({
@@ -135,4 +156,4 @@ No painel, configure o experimento com essa mesma URL (por exemplo, **URL conté
 
 ## Próximo passo
 
-Confira se o aviso chegou em [Verificar e problemas comuns](./verificar-e-problemas).
+Confira se o aviso chegou em [Verificar e problemas comuns](./verificar-e-problemas.md).
